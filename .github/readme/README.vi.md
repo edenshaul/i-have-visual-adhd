@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="../../logo.png" alt="i-have-adhd" width="140" />
+  <img src="../../logo.png" alt="i-have-visual-adhd" width="140" />
 </p>
 <p align="center">
   <strong align="center">Đầu ra thân thiện với người có ADHD. Không cần chẩn đoán ADHD!</strong>
 </p>
 <p align="center">
-  <a href="../../LICENSE"><img src="https://img.shields.io/github/license/ayghri/i-have-adhd?style=flat" alt="Giấy phép"></a>
+  <a href="../../LICENSE"><img src="https://img.shields.io/github/license/edenshaul/i-have-visual-adhd?style=flat" alt="Giấy phép"></a>
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ Một skill dành cho trợ lý lập trình, giúp câu trả lời đi thẳng
 
 ## Các quy tắc
 
-10 quy tắc. Nội dung chi tiết tại [SKILL.md](../../skills/i-have-adhd/SKILL.md).
+10 quy tắc. Nội dung chi tiết tại [SKILL.md](../../skills/i-have-visual-adhd/SKILL.md).
 
 1. Bắt đầu ngay bằng hành động tiếp theo.
 2. Đánh số các công việc gồm nhiều bước.
@@ -79,16 +79,16 @@ Một skill dành cho trợ lý lập trình, giúp câu trả lời đi thẳng
 
 ## Tùy chỉnh
 
-Fork repo, chỉnh sửa `skills/i-have-adhd/SKILL.md`, sau đó chuyển sang dùng bản của bạn:
+Fork repo, chỉnh sửa `skills/i-have-visual-adhd/SKILL.md`, sau đó chuyển sang dùng bản của bạn:
 
 ```bash
-claude plugin uninstall i-have-adhd            # gỡ bản chính trước:
-claude plugin marketplace remove i-have-adhd   # bản fork và bản chính dùng chung tên
-claude plugin marketplace add <username-của-bạn>/i-have-adhd
-claude plugin install i-have-adhd@i-have-adhd
+claude plugin uninstall i-have-visual-adhd            # gỡ bản chính trước:
+claude plugin marketplace remove i-have-visual-adhd   # bản fork và bản chính dùng chung tên
+claude plugin marketplace add <username-của-bạn>/i-have-visual-adhd
+claude plugin install i-have-visual-adhd@i-have-visual-adhd
 ```
 
-Khởi động lại Claude Code, sau đó gọi lại `/i-have-adhd`.
+Khởi động lại Claude Code, sau đó gọi lại `/i-have-visual-adhd`.
 
 ## Ghi nhận tác giả (Credits)
 

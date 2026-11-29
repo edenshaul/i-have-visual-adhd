@@ -1,5 +1,5 @@
 {
-  "name": "i-have-adhd",
+  "name": "i-have-visual-adhd",
   "version": "0.4.1",
   "description": "Shape Claude Code output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
   "author": {

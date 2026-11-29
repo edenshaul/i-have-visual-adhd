@@ -1,12 +1,12 @@
 {
-  "name": "i-have-adhd",
+  "name": "i-have-visual-adhd",
   "version": "0.4.1",
   "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
   "license": "MIT",
-  "homepage": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/edenshaul/i-have-visual-adhd",
   "skills": "./skills/",
   "sessionStart": {
-    "skill": "i-have-adhd"
+    "skill": "i-have-visual-adhd"
   },
   "interface": {
     "displayName": "I Have ADHD",

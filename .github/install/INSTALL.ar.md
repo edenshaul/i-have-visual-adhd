@@ -6,7 +6,7 @@
 ### تثبيت
 
 ```bash
-agy plugin install https://github.com/ayghri/i-have-adhd
+agy plugin install https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 ### تحقق
@@ -18,17 +18,17 @@ agy plugin list
 ### تحديث
 
 ```bash
-agy plugin uninstall i-have-adhd
-agy plugin install https://github.com/ayghri/i-have-adhd
+agy plugin uninstall i-have-visual-adhd
+agy plugin install https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-agy plugin uninstall i-have-adhd
+agy plugin uninstall i-have-visual-adhd
 ```
 
-أو أبقِه مثبتًا وأوقف تشغيله: `agy plugin disable i-have-adhd`.
+أو أبقِه مثبتًا وأوقف تشغيله: `agy plugin disable i-have-visual-adhd`.
 
 ### تشغيل دائمًا (اختياري)
 
@@ -67,20 +67,20 @@ agy plugin uninstall i-have-adhd
 
 ### تثبيت
 
-1. قم بتنزيل [SKILL.md](https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/SKILL.md) الأساسي واحفظه باسم `SKILL.md`. قم بمراجعة محتوياته قبل التحميل.
+1. قم بتنزيل [SKILL.md](https://raw.githubusercontent.com/edenshaul/i-have-visual-adhd/main/skills/i-have-visual-adhd/SKILL.md) الأساسي واحفظه باسم `SKILL.md`. قم بمراجعة محتوياته قبل التحميل.
 2. في AstronClaw، افتح **我的技能 (مهاراتي)**، واختر **新建 (جديد)**، وقم بتحميل ملف `.md`.
-3. تأكد من تسمية المهارة المستوردة `i-have-adhd`. استخدم **启用/禁用 (تمكين/تعطيل)** للتحكم في مدى توفرها.
+3. تأكد من تسمية المهارة المستوردة `i-have-visual-adhd`. استخدم **启用/禁用 (تمكين/تعطيل)** للتحكم في مدى توفرها.
 
 لا يلزم سوى ملف المهارة بصيغة Markdown. يؤدي التحميل إلى إرسال هذا الملف إلى AstronClaw؛
 لا تُعدّ ملفات بيان المكوّن الإضافي وخطافاته في المستودع جزءًا من هذا الإعداد.
 
 ### التحقق والتنشيط
 
-تأكد من ظهور `i-have-adhd` في **مهاراتي**. استخدم **下载 (تنزيل)** لمراجعة
+تأكد من ظهور `i-have-visual-adhd` في **مهاراتي**. استخدم **下载 (تنزيل)** لمراجعة
 التعليمات المستوردة مقابل المهارة الأصلية، ثم فعّلها وجرّب:
 
 ```text
-Use the i-have-adhd skill for this conversation. Explain how to create an empty Git repository in a new folder.
+Use the i-have-visual-adhd skill for this conversation. Explain how to create an empty Git repository in a new folder.
 ```
 
 تأكد من أن الرد يبدأ بالإجراء ويُرقّم الخطوات. هذا فحص يدوي للمهارة المستوردة؛
@@ -91,22 +91,22 @@ Use the i-have-adhd skill for this conversation. Explain how to create an empty 
 يدعم AstronClaw كلاً من الطلبات الصريحة واستدعاء المهارات تلقائيًا.
 لا يحدد دليله ما إذا كان يحترم `disable-model-invocation: true` أم لا،
 لذا استخدم **تعطيل** عندما لا تريد أن تكون المهارة متاحة. ليست هناك حاجة
-للاعتماد على أمر يبدأ بشرطة مائلة `/i-have-adhd`.
+للاعتماد على أمر يبدأ بشرطة مائلة `/i-have-visual-adhd`.
 
 تطلب المهارة من المساعد الحفاظ على أسلوب المحادثة حتى
-تقول `stop adhd mode` أو `normal mode`. لا تغيّر هذه التعليمات حالة التفعيل في المنصة؛ عطّل المهارة وابدأ
+تقول `stop visual adhd mode` أو `normal mode`. لا تغيّر هذه التعليمات حالة التفعيل في المنصة؛ عطّل المهارة وابدأ
 محادثة جديدة لبدء جلسة من دونها.
 
 ### تحديث
 
 قم بتنزيل أحدث إصدار من ملف `SKILL.md` الأساسي. إذا قمت بتخصيص النسخة المستوردة،
 استخدم **下载 (تنزيل)** للاحتفاظ بنسخة احتياطية أولاً. للحصول على بديل نظيف، احذف
-إدخال `i-have-adhd` القديم، وكرر عملية الاستيراد، وقم بتشغيل مطالبة التحقق
+إدخال `i-have-visual-adhd` القديم، وكرر عملية الاستيراد، وقم بتشغيل مطالبة التحقق
 في محادثة جديدة.
 
 ### إلغاء التثبيت
 
-في **مهاراتي**، حدد `i-have-adhd` واختر **删除 (حذف)**، ثم ابدأ
+في **مهاراتي**، حدد `i-have-visual-adhd` واختر **删除 (حذف)**، ثم ابدأ
 محادثة جديدة. للاحتفاظ بالنسخة المستوردة لوقت لاحق، اختر **تعطيل** بدلاً من ذلك.
 
 </details>
@@ -117,11 +117,11 @@ Use the i-have-adhd skill for this conversation. Explain how to create an empty 
 ### تثبيت
 
 ```bash
-claude plugin marketplace add ayghri/i-have-adhd
-claude plugin install i-have-adhd@i-have-adhd
+claude plugin marketplace add edenshaul/i-have-visual-adhd
+claude plugin install i-have-visual-adhd@i-have-visual-adhd
 ```
 
-اكتب `/i-have-adhd`.
+اكتب `/i-have-visual-adhd`.
 
 ### تحقق
 
@@ -132,37 +132,37 @@ claude plugin list
 ### تحديث
 
 ```bash
-claude plugin marketplace update i-have-adhd
-claude plugin update i-have-adhd@i-have-adhd
+claude plugin marketplace update i-have-visual-adhd
+claude plugin update i-have-visual-adhd@i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-claude plugin uninstall i-have-adhd
-claude plugin marketplace remove i-have-adhd
+claude plugin uninstall i-have-visual-adhd
+claude plugin marketplace remove i-have-visual-adhd
 ```
 
-أو أبقِه مثبتًا وأوقف تشغيله: `claude plugin disable i-have-adhd`.
+أو أبقِه مثبتًا وأوقف تشغيله: `claude plugin disable i-have-visual-adhd`.
 
 ### تشغيل دائمًا (اختياري)
 
-يقوم الخطاف `SessionStart` بتحميل مجموعة القواعد الكاملة في بداية كل جلسة، ولا حاجة إلى `/i-have-adhd`:
+يقوم الخطاف `SessionStart` بتحميل مجموعة القواعد الكاملة في بداية كل جلسة، ولا حاجة إلى `/i-have-visual-adhd`:
 
 ```bash
-touch ~/.claude/.i-have-adhd-always
+touch ~/.claude/.i-have-visual-adhd-always
 ```
 
 إذا كنت تستخدم دليل تكوين Claude مخصصًا، فقم بإنشاء العلامة هناك بدلاً من ذلك:
 
 ```bash
-touch "$CLAUDE_CONFIG_DIR/.i-have-adhd-always"
+touch "$CLAUDE_CONFIG_DIR/.i-have-visual-adhd-always"
 ```
 
 للعودة إلى التفعيل عند الطلب:
 
 ```bash
-rm ~/.claude/.i-have-adhd-always
+rm ~/.claude/.i-have-visual-adhd-always
 ```
 
 يتم تشغيل الخطاف فقط عند وجود ملف العلامة، لذا فإن تثبيت المكوّن الإضافي لا يغير شيئًا من تلقاء نفسه. لا يزال "إيقاف وضع adhd" يقوم بإيقاف تشغيله للجلسة الحالية.
@@ -176,11 +176,11 @@ rm ~/.claude/.i-have-adhd-always
 ### تثبيت
 
 ```bash
-codex plugin marketplace add ayghri/i-have-adhd --ref main
-codex plugin add i-have-adhd@i-have-adhd
+codex plugin marketplace add edenshaul/i-have-visual-adhd --ref main
+codex plugin add i-have-visual-adhd@i-have-visual-adhd
 ```
 
-قم باستدعاء المهارة بشكل صريح عن طريق كتابة `$i-have-adhd`. لن يفعّلها Codex تلقائيًا.
+قم باستدعاء المهارة بشكل صريح عن طريق كتابة `$i-have-visual-adhd`. لن يفعّلها Codex تلقائيًا.
 
 ### تحقق
 
@@ -191,16 +191,16 @@ codex plugin list
 ### تحديث
 
 ```bash
-codex plugin marketplace upgrade i-have-adhd
-codex plugin remove i-have-adhd
-codex plugin add i-have-adhd@i-have-adhd
+codex plugin marketplace upgrade i-have-visual-adhd
+codex plugin remove i-have-visual-adhd
+codex plugin add i-have-visual-adhd@i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-codex plugin remove i-have-adhd
-codex plugin marketplace remove i-have-adhd
+codex plugin remove i-have-visual-adhd
+codex plugin marketplace remove i-have-visual-adhd
 ```
 
 ### تشغيل دائمًا (اختياري)
@@ -236,38 +236,38 @@ codex plugin marketplace remove i-have-adhd
 ### تثبيت
 
 ```bash
-grok plugin install ayghri/i-have-adhd --trust
-grok plugin enable i-have-adhd
+grok plugin install edenshaul/i-have-visual-adhd --trust
+grok plugin enable i-have-visual-adhd
 ```
 
-ابدأ جلسة Grok جديدة واكتب `/i-have-adhd`. يحترم Grok `disable-model-invocation: true`، لذا لا يُطبَّق شيء حتى تستدعي المهارة أو تُفعّل التشغيل الدائم.
+ابدأ جلسة Grok جديدة واكتب `/i-have-visual-adhd`. يحترم Grok `disable-model-invocation: true`، لذا لا يُطبَّق شيء حتى تستدعي المهارة أو تُفعّل التشغيل الدائم.
 
 ### تحقق
 
 ```bash
 grok plugin list
-grok plugin details i-have-adhd
+grok plugin details i-have-visual-adhd
 ```
 
-تأكد من إدراج `i-have-adhd`، وأنه مُفعَّل، وأنه يظهر مع مهارة وخطافات.
+تأكد من إدراج `i-have-visual-adhd`، وأنه مُفعَّل، وأنه يظهر مع مهارة وخطافات.
 
 ### تحديث
 
 ```bash
-grok plugin update i-have-adhd
+grok plugin update i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-grok plugin uninstall i-have-adhd --confirm
+grok plugin uninstall i-have-visual-adhd --confirm
 ```
 
-أو أبقِه مثبتًا وأوقف تشغيله: `grok plugin disable i-have-adhd`.
+أو أبقِه مثبتًا وأوقف تشغيله: `grok plugin disable i-have-visual-adhd`.
 
 ### تشغيل دائمًا (اختياري)
 
-أضف الكتلة إلى `~/.grok/AGENTS.md`، أو ضعها في `~/.grok/rules/i-have-adhd.md` (يحمّل Grok كليهما عند بدء الجلسة):
+أضف الكتلة إلى `~/.grok/AGENTS.md`، أو ضعها في `~/.grok/rules/i-have-visual-adhd.md` (يحمّل Grok كليهما عند بدء الجلسة):
 
 ```markdown
 ## أسلوب الإجابة
@@ -299,16 +299,16 @@ grok plugin uninstall i-have-adhd --confirm
 
 ```bash
 mkdir -p ~/.gemini/commands
-curl -fsSL https://raw.githubusercontent.com/ayghri/i-have-adhd/main/skills/i-have-adhd/agents/gemini.toml \
-  -o ~/.gemini/commands/i-have-adhd.toml
+curl -fsSL https://raw.githubusercontent.com/edenshaul/i-have-visual-adhd/main/skills/i-have-visual-adhd/agents/gemini.toml \
+  -o ~/.gemini/commands/i-have-visual-adhd.toml
 ```
 
-ابدأ جلسة جديدة، اكتب `/i-have-adhd`. يبقى في تلك الجلسة.
+ابدأ جلسة جديدة، اكتب `/i-have-visual-adhd`. يبقى في تلك الجلسة.
 
 ### التثبيت (امتداد، تشغيل دائم)
 
 ```bash
-gemini extensions install https://github.com/ayghri/i-have-adhd
+gemini extensions install https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 يحمّل الامتداد ملف `GEMINI.md`، الذي يستورد المهارة الكاملة، وبالتالي يتم تطبيق القواعد من الرسالة الأولى. يجب تثبيت `git`.
@@ -317,23 +317,23 @@ gemini extensions install https://github.com/ayghri/i-have-adhd
 
 ```bash
 gemini extensions list          # طريقة الامتداد
-ls ~/.gemini/commands           # طريقة الأمر: ملف i-have-adhd.toml موجود
+ls ~/.gemini/commands           # طريقة الأمر: ملف i-have-visual-adhd.toml موجود
 ```
 
-أو اكتب `/` في الجلسة وتأكد من إدراج `i-have-adhd`.
+أو اكتب `/` في الجلسة وتأكد من إدراج `i-have-visual-adhd`.
 
 ### تحديث
 
 ```bash
-gemini extensions update i-have-adhd    # طريقة الامتداد
+gemini extensions update i-have-visual-adhd    # طريقة الامتداد
 # طريقة الأمر: أعد تشغيل أمر curl أعلاه
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-gemini extensions uninstall i-have-adhd    # طريقة الامتداد
-rm ~/.gemini/commands/i-have-adhd.toml     # طريقة الأمر
+gemini extensions uninstall i-have-visual-adhd    # طريقة الامتداد
+rm ~/.gemini/commands/i-have-visual-adhd.toml     # طريقة الأمر
 ```
 
 </details>
@@ -346,21 +346,21 @@ rm ~/.gemini/commands/i-have-adhd.toml     # طريقة الأمر
 ### تثبيت
 
 ```bash
-npx skills add ayghri/i-have-adhd -a github-copilot        # هذا المشروع
-npx skills add ayghri/i-have-adhd -a github-copilot -g     # جميع المشاريع
+npx skills add edenshaul/i-have-visual-adhd -a github-copilot        # هذا المشروع
+npx skills add edenshaul/i-have-visual-adhd -a github-copilot -g     # جميع المشاريع
 ```
 
 بدون واجهة سطر الأوامر (CLI)، انسخ مجلد المهارات إلى أي دليل يقوم Copilot بمسحه:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/edenshaul/i-have-visual-adhd
 mkdir -p ~/.copilot/skills
-cp -R i-have-adhd/skills/i-have-adhd ~/.copilot/skills/
+cp -R i-have-visual-adhd/skills/i-have-visual-adhd ~/.copilot/skills/
 ```
 
 ### تحقق
 
-اكتب `/` في مدخلات الدردشة وأكد ظهور `i-have-adhd`. أو:
+اكتب `/` في مدخلات الدردشة وأكد ظهور `i-have-visual-adhd`. أو:
 
 ```bash
 npx skills list
@@ -370,7 +370,7 @@ npx skills ls -g    # إذا ثُبّتت عالميًا
 ### تحديث
 
 ```bash
-npx skills update i-have-adhd
+npx skills update i-have-visual-adhd
 ```
 
 أو أعد نسخ المجلد بعد `git pull`.
@@ -378,10 +378,10 @@ npx skills update i-have-adhd
 ### إلغاء التثبيت
 
 ```bash
-npx skills remove i-have-adhd
+npx skills remove i-have-visual-adhd
 ```
 
-أو احذف المجلد `i-have-adhd` من دليل المهارات الذي نسخته إليه.
+أو احذف المجلد `i-have-visual-adhd` من دليل المهارات الذي نسخته إليه.
 
 ### مذكرة التنشيط
 
@@ -419,17 +419,17 @@ npx skills remove i-have-adhd
 ### تثبيت
 
 ```bash
-hermes skills install ayghri/i-have-adhd/skills/i-have-adhd
+hermes skills install edenshaul/i-have-visual-adhd/skills/i-have-visual-adhd
 ```
 
-اكتب `/i-have-adhd`. يتم تثبيت المهارة في `~/.hermes/skills/` ويتم عرضها كأمر يبدأ بشرطة مائلة في بداية الجلسة التالية.
+اكتب `/i-have-visual-adhd`. يتم تثبيت المهارة في `~/.hermes/skills/` ويتم عرضها كأمر يبدأ بشرطة مائلة في بداية الجلسة التالية.
 
 هل تفضل التصفح أولا؟ أضف هذا المستودع كمصدر للمهارات (tap)، ثم ابحث وثبّت:
 
 ```bash
-hermes skills tap add ayghri/i-have-adhd
+hermes skills tap add edenshaul/i-have-visual-adhd
 hermes skills search adhd
-hermes skills install ayghri/i-have-adhd/skills/i-have-adhd
+hermes skills install edenshaul/i-have-visual-adhd/skills/i-have-visual-adhd
 ```
 
 ### تحقق
@@ -441,16 +441,16 @@ hermes skills list
 ### تحديث
 
 ```bash
-hermes skills update i-have-adhd
+hermes skills update i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-hermes skills uninstall i-have-adhd
+hermes skills uninstall i-have-visual-adhd
 ```
 
-ولإزالة مصدر المهارات أيضًا: `hermes skills tap remove ayghri/i-have-adhd`.
+ولإزالة مصدر المهارات أيضًا: `hermes skills tap remove edenshaul/i-have-visual-adhd`.
 
 ### تشغيل دائمًا (اختياري)
 
@@ -486,10 +486,10 @@ hermes skills uninstall i-have-adhd
 
 1. قم بتشغيل `/plugins`.
 2. اختر **مخصص**.
-3. الصق `https://github.com/ayghri/i-have-adhd` ثم اضغط على `Enter`.
+3. الصق `https://github.com/edenshaul/i-have-visual-adhd` ثم اضغط على `Enter`.
 4. اختر **الثقة والتثبيت**.
 
-استخدم الأمر الذي يبدأ بشرطة مائلة `/skill:i-have-adhd:i-have-adhd` لاستدعاء المهارة بشكل صريح.
+استخدم الأمر الذي يبدأ بشرطة مائلة `/skill:i-have-visual-adhd:i-have-visual-adhd` لاستدعاء المهارة بشكل صريح.
 
 ### تحديث
 
@@ -505,62 +505,62 @@ hermes skills uninstall i-have-adhd
 <details>
 <summary><strong>OpenCode</strong></summary>
 
-يدعم المكوّن الإضافي OpenCode V1 **1.18.29 وما بعده** وV2. يسجّل المهارة والأمر `/i-have-adhd` ويتيح وضع التشغيل الدائم اختياريًا. تحتاج إصدارات V1 الأقدم إلى التحديث أو استخدام المكوّن الإضافي من الإصدار السابق للمهارة.
+يدعم المكوّن الإضافي OpenCode V1 **1.18.29 وما بعده** وV2. يسجّل المهارة والأمر `/i-have-visual-adhd` ويتيح وضع التشغيل الدائم اختياريًا. تحتاج إصدارات V1 الأقدم إلى التحديث أو استخدام المكوّن الإضافي من الإصدار السابق للمهارة.
 
 ### تثبيت
 
 للاستخدام في جميع المشاريع:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd ~/.config/opencode/vendor/i-have-adhd
+git clone https://github.com/edenshaul/i-have-visual-adhd ~/.config/opencode/vendor/i-have-visual-adhd
 mkdir -p ~/.config/opencode/plugins
-cat > ~/.config/opencode/plugins/i-have-adhd.js <<'EOF'
-export { default } from '../vendor/i-have-adhd/.opencode/plugins/i-have-adhd.mjs';
+cat > ~/.config/opencode/plugins/i-have-visual-adhd.js <<'EOF'
+export { default } from '../vendor/i-have-visual-adhd/.opencode/plugins/i-have-visual-adhd.mjs';
 EOF
 ```
 
 للتثبيت الحالي على V1، احتفظ بإدخال `plugin` في `opencode.json`. إذا انتقلت إلى ملف التحميل أعلاه، فاحذف ذلك الإدخال.
 
-ابدأ جلسة جديدة واكتب `/i-have-adhd`. تظل القواعد سارية حتى تقول `stop adhd mode` أو `normal mode`.
+ابدأ جلسة جديدة واكتب `/i-have-visual-adhd`. تظل القواعد سارية حتى تقول `stop visual adhd mode` أو `normal mode`.
 
 #### المهارة والأمر فقط (دون تشغيل دائم)
 
 بدلًا من ذلك، انسخ المهارة والأمر من المستودع إلى مجلدات OpenCode العامة:
 
 ```bash
-mkdir -p ~/.config/opencode/skills/i-have-adhd ~/.config/opencode/commands
-cp skills/i-have-adhd/SKILL.md ~/.config/opencode/skills/i-have-adhd/SKILL.md
-cp .opencode/command/i-have-adhd.md ~/.config/opencode/commands/i-have-adhd.md
+mkdir -p ~/.config/opencode/skills/i-have-visual-adhd ~/.config/opencode/commands
+cp skills/i-have-visual-adhd/SKILL.md ~/.config/opencode/skills/i-have-visual-adhd/SKILL.md
+cp .opencode/command/i-have-visual-adhd.md ~/.config/opencode/commands/i-have-visual-adhd.md
 ```
 
 ### تحقق
 
-شغّل OpenCode، واكتب `/`، وتأكد من ظهور `i-have-adhd` في قائمة الأوامر.
+شغّل OpenCode، واكتب `/`، وتأكد من ظهور `i-have-visual-adhd` في قائمة الأوامر.
 
 ### تحديث
 
 ```bash
-git -C ~/.config/opencode/vendor/i-have-adhd pull
+git -C ~/.config/opencode/vendor/i-have-visual-adhd pull
 ```
 
 إذا استخدمت التثبيت بالنسخ، حدّث نسختك المحلية ثم انسخ الملفين مجددًا.
 
 ### إلغاء التثبيت
 
-احذف `~/.config/opencode/plugins/i-have-adhd.js`. للتثبيت بالنسخ، احذف `~/.config/opencode/skills/i-have-adhd/` و`~/.config/opencode/commands/i-have-adhd.md`. لإعداد V1 الحالي، أزل إدخال `plugin` الخاص به.
+احذف `~/.config/opencode/plugins/i-have-visual-adhd.js`. للتثبيت بالنسخ، احذف `~/.config/opencode/skills/i-have-visual-adhd/` و`~/.config/opencode/commands/i-have-visual-adhd.md`. لإعداد V1 الحالي، أزل إدخال `plugin` الخاص به.
 
 ### تشغيل دائم (اختياري)
 
 يتطلب المكوّن الإضافي. يضيف إنشاء ملف العلامة مجموعة القواعد الكاملة إلى موجّه النظام في كل رد:
 
 ```bash
-touch ~/.config/opencode/.i-have-adhd-always
+touch ~/.config/opencode/.i-have-visual-adhd-always
 ```
 
-يطلب `stop adhd mode` أو `normal mode` من الوكيل العودة إلى نمط الرد المعتاد في الجلسة الحالية. احذف العلامة لإيقاف إضافة القواعد تلقائيًا:
+يطلب `stop visual adhd mode` أو `normal mode` من الوكيل العودة إلى نمط الرد المعتاد في الجلسة الحالية. احذف العلامة لإيقاف إضافة القواعد تلقائيًا:
 
 ```bash
-rm ~/.config/opencode/.i-have-adhd-always
+rm ~/.config/opencode/.i-have-visual-adhd-always
 ```
 
 إذا كان `XDG_CONFIG_HOME` محددًا، فاستبدل `~/.config` في هذه المسارات بذلك المجلد.
@@ -576,21 +576,21 @@ rm ~/.config/opencode/.i-have-adhd-always
 ### تثبيت
 
 ```bash
-pi install https://github.com/ayghri/i-have-adhd
+pi install https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 ابدأ جلسة Pi جديدة. بدّل الإخراج المناسب لـ ADHD للجلسة الحالية:
 
 ```text
-/i-have-adhd
+/i-have-visual-adhd
 ```
 
 يُظهر التذييل `● ADHD ON` أثناء تنشيط الوضع. شغّل الأمر مرة أخرى لتعطيله، أو حدّد الحالة صراحةً:
 
 ```text
-/i-have-adhd on
-/i-have-adhd off
-stop adhd mode
+/i-have-visual-adhd on
+/i-have-visual-adhd off
+stop visual adhd mode
 ```
 
 مثل خطاف Claude Code، يضيف الامتداد مجموعة القواعد إلى المحادثة مرة واحدة بدلاً من إعادة كتابة موجه النظام عند كل طلب، ويضيفها مرة أخرى إذا أزالتها عملية ضغط السياق.
@@ -598,7 +598,7 @@ stop adhd mode
 يظل أمر مهارات الوكيل الحالي متاحًا كاسم مستعار:
 
 ```text
-/skill:i-have-adhd:i-have-adhd
+/skill:i-have-visual-adhd:i-have-visual-adhd
 ```
 
 ابدأ جلسة Pi جديدة مع تمكين الوضع افتراضيًا:
@@ -613,12 +613,12 @@ pi --adhd
 pi list
 ```
 
-تأكد من إدراج حزمة GitHub، ثم اكتب `/i-have-adhd` وتأكد من ظهور `● ADHD ON` في التذييل.
+تأكد من إدراج حزمة GitHub، ثم اكتب `/i-have-visual-adhd` وتأكد من ظهور `● ADHD ON` في التذييل.
 
 ### تحديث
 
 ```bash
-pi update https://github.com/ayghri/i-have-adhd
+pi update https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 أو قم بتحديث كل حزمة Pi غير المثبّتة بإصدار محدد باستخدام `pi update --extensions`.
@@ -626,7 +626,7 @@ pi update https://github.com/ayghri/i-have-adhd
 ### إلغاء التثبيت
 
 ```bash
-pi remove https://github.com/ayghri/i-have-adhd
+pi remove https://github.com/edenshaul/i-have-visual-adhd
 ```
 
 ### تشغيل دائمًا (اختياري)
@@ -634,20 +634,20 @@ pi remove https://github.com/ayghri/i-have-adhd
 قم بإنشاء علامة في دليل تكوين وكيل Pi:
 
 ```bash
-touch ~/.pi/agent/.i-have-adhd-always
+touch ~/.pi/agent/.i-have-visual-adhd-always
 ```
 
-يتحقق الامتداد من العلامة في كل جلسة جديدة أو مستأنفة أو متشعبة أو مُعاد تحميلها. تكون الأولوية للاختيار المحفوظ للجلسة الحالية على هذا الإعداد الافتراضي، لذا فإن `stop adhd mode` يبقي تلك الجلسة معطلة.
+يتحقق الامتداد من العلامة في كل جلسة جديدة أو مستأنفة أو متشعبة أو مُعاد تحميلها. تكون الأولوية للاختيار المحفوظ للجلسة الحالية على هذا الإعداد الافتراضي، لذا فإن `stop visual adhd mode` يبقي تلك الجلسة معطلة.
 
 للعودة إلى التفعيل عند الطلب:
 
 ```bash
-rm ~/.pi/agent/.i-have-adhd-always
+rm ~/.pi/agent/.i-have-visual-adhd-always
 ```
 
 ### ملف التكوين (اختياري)
 
-قم بإنشاء `~/.pi/agent/i-have-adhd.json` في دليل تكوين وكيل Pi:
+قم بإنشاء `~/.pi/agent/i-have-visual-adhd.json` في دليل تكوين وكيل Pi:
 
 ```json
 {
@@ -656,12 +656,12 @@ rm ~/.pi/agent/.i-have-adhd-always
 }
 ```
 
-- `alwaysOn`: ابدأ كل جلسة مع القواعد النشطة - مثل ملف العلامة `.i-have-adhd-always`، الذي لا يزال يعمل
-- `hideStatus`: احتفظ بإدخال شريط الحالة `● ADHD ON` مخفيًا؛ لا تزال القواعد والأمر `/i-have-adhd` تعمل
+- `alwaysOn`: ابدأ كل جلسة مع القواعد النشطة - مثل ملف العلامة `.i-have-visual-adhd-always`، الذي لا يزال يعمل
+- `hideStatus`: احتفظ بإدخال شريط الحالة `● ADHD ON` مخفيًا؛ لا تزال القواعد والأمر `/i-have-visual-adhd` تعمل
 
-يُقرأ الملف مرة واحدة عند بدء تشغيل الامتداد، لذا أعد تشغيل Pi بعد تغييره. تكون الأولوية للاختيار المحفوظ للجلسة الحالية على `alwaysOn`، لذا فإن `stop adhd mode` يبقي تلك الجلسة معطلة.
+يُقرأ الملف مرة واحدة عند بدء تشغيل الامتداد، لذا أعد تشغيل Pi بعد تغييره. تكون الأولوية للاختيار المحفوظ للجلسة الحالية على `alwaysOn`، لذا فإن `stop visual adhd mode` يبقي تلك الجلسة معطلة.
 
-إذا تم تعيين `PI_CODING_AGENT_DIR`، فضع `.i-have-adhd-always` في هذا الدليل بدلاً من ذلك. قم بتشغيل `/reload` أو ابدأ جلسة جديدة بعد تغيير العلامة.
+إذا تم تعيين `PI_CODING_AGENT_DIR`، فضع `.i-have-visual-adhd-always` في هذا الدليل بدلاً من ذلك. قم بتشغيل `/reload` أو ابدأ جلسة جديدة بعد تغيير العلامة.
 
 </details>
 
@@ -672,24 +672,24 @@ rm ~/.pi/agent/.i-have-adhd-always
 ### تثبيت
 
 ```bash
-omp plugin marketplace add ayghri/i-have-adhd
-omp plugin install --scope user i-have-adhd@i-have-adhd
+omp plugin marketplace add edenshaul/i-have-visual-adhd
+omp plugin install --scope user i-have-visual-adhd@i-have-visual-adhd
 ```
 
-ابدأ جلسة OMP جديدة وقم بتشغيل `/i-have-adhd` لتبديل الوضع.
+ابدأ جلسة OMP جديدة وقم بتشغيل `/i-have-visual-adhd` لتبديل الوضع.
 
 ### تحديث
 
 ```bash
-omp plugin marketplace update i-have-adhd
-omp plugin upgrade --scope user i-have-adhd@i-have-adhd
+omp plugin marketplace update i-have-visual-adhd
+omp plugin upgrade --scope user i-have-visual-adhd@i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-omp plugin uninstall --scope user i-have-adhd@i-have-adhd
-omp plugin marketplace remove i-have-adhd
+omp plugin uninstall --scope user i-have-visual-adhd@i-have-visual-adhd
+omp plugin marketplace remove i-have-visual-adhd
 ```
 
 </details>
@@ -701,12 +701,12 @@ omp plugin marketplace remove i-have-adhd
 ### تثبيت
 
 ```bash
-qwen extensions install ayghri/i-have-adhd
+qwen extensions install edenshaul/i-have-visual-adhd
 ```
 
 يدعم Qwen Code اختصار GitHub ويثبّت المستودع كامتداد أصلي. يكتشف الامتداد المهارة تحت `skills/`.
 
-اكتب `/i-have-adhd` لاستدعاء المهارة بشكل صريح. تثبيت الامتداد
+اكتب `/i-have-visual-adhd` لاستدعاء المهارة بشكل صريح. تثبيت الامتداد
 لا يغير الإخراج حتى يتم استدعاء المهارة.
 
 ### تحقق
@@ -721,18 +721,18 @@ qwen extensions list
 /skills
 ```
 
-تأكد من ظهور `i-have-adhd` في القائمة.
+تأكد من ظهور `i-have-visual-adhd` في القائمة.
 
 ### تحديث
 
 ```bash
-qwen extensions update i-have-adhd
+qwen extensions update i-have-visual-adhd
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-qwen extensions uninstall i-have-adhd
+qwen extensions uninstall i-have-visual-adhd
 ```
 
 </details>
@@ -747,22 +747,22 @@ qwen extensions uninstall i-have-adhd
 في لوحة الوكيل، افتح مدير المهارات واختر **إنشاء مهارة من عنوان URL** (أيضًا في لوحة الأوامر باسم `agent: create skill from url`)، ثم الصق:
 
 ```
-https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md
+https://github.com/edenshaul/i-have-visual-adhd/blob/main/skills/i-have-visual-adhd/SKILL.md
 ```
 
-احفظها في نطاق **المستخدم** لجميع المشاريع، أو في نطاق **المشروع** لمشروع واحد. ثم اكتب `/i-have-adhd` في لوحة الوكيل.
+احفظها في نطاق **المستخدم** لجميع المشاريع، أو في نطاق **المشروع** لمشروع واحد. ثم اكتب `/i-have-visual-adhd` في لوحة الوكيل.
 
 تفضل نظام الملفات؟ استنسخ المستودع وضَع مجلد المهارات في دليل مهارات المستخدم الخاص بك:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/edenshaul/i-have-visual-adhd
 mkdir -p ~/.agents/skills
-cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
+cp -R i-have-visual-adhd/skills/i-have-visual-adhd ~/.agents/skills/
 ```
 
 ### تحقق
 
-افتح مدير المهارات في لوحة الوكيل وتأكد من إدراج `i-have-adhd`. أو اكتب `/` وأكد ظهوره.
+افتح مدير المهارات في لوحة الوكيل وتأكد من إدراج `i-have-visual-adhd`. أو اكتب `/` وأكد ظهوره.
 
 ### تحديث
 
@@ -770,7 +770,7 @@ cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
 
 ### إلغاء التثبيت
 
-قم بإزالة `i-have-adhd` من مدير المهارات، أو قم بحذف `~/.agents/skills/i-have-adhd`.
+قم بإزالة `i-have-visual-adhd` من مدير المهارات، أو قم بحذف `~/.agents/skills/i-have-visual-adhd`.
 
 ### تشغيل دائمًا (اختياري)
 
@@ -805,20 +805,20 @@ cp -R i-have-adhd/skills/i-have-adhd ~/.agents/skills/
 ### تثبيت
 
 ```bash
-npx skills add ayghri/i-have-adhd                  # مساحة العمل هذه
-npx skills add ayghri/i-have-adhd -g               # جميع المشاريع
-npx skills add ayghri/i-have-adhd -a cursor -y     # وكيل واحد فقط
-npx skills add ayghri/i-have-adhd -a opencode -y
+npx skills add edenshaul/i-have-visual-adhd                  # مساحة العمل هذه
+npx skills add edenshaul/i-have-visual-adhd -g               # جميع المشاريع
+npx skills add edenshaul/i-have-visual-adhd -a cursor -y     # وكيل واحد فقط
+npx skills add edenshaul/i-have-visual-adhd -a opencode -y
 ```
 
-في محادثة جديدة مع الوكيل، اكتب `/i-have-adhd`.
+في محادثة جديدة مع الوكيل، اكتب `/i-have-visual-adhd`.
 
 بدون واجهة سطر الأوامر (CLI)، انسخ مجلد المهارات إلى أي مسار يفحصه وكيلك:
 
 ```bash
-git clone https://github.com/ayghri/i-have-adhd
+git clone https://github.com/edenshaul/i-have-visual-adhd
 mkdir -p ~/.cursor/skills     # استخدم .agents/skills مع OpenCode أو المسار الخاص بوكيلك
-cp -R i-have-adhd/skills/i-have-adhd ~/.cursor/skills/
+cp -R i-have-visual-adhd/skills/i-have-visual-adhd ~/.cursor/skills/
 ```
 
 ### تحقق
@@ -831,15 +831,15 @@ npx skills ls -g    # إذا ثُبّتت عالميًا
 ### تحديث
 
 ```bash
-npx skills update i-have-adhd
+npx skills update i-have-visual-adhd
 npx skills update -g    # إذا ثُبّتت عالميًا
 ```
 
 ### إلغاء التثبيت
 
 ```bash
-npx skills remove i-have-adhd
-npx skills remove i-have-adhd -g    # إذا ثُبّتت عالميًا
+npx skills remove i-have-visual-adhd
+npx skills remove i-have-visual-adhd -g    # إذا ثُبّتت عالميًا
 ```
 
 ### تشغيل دائمًا (اختياري)
@@ -870,33 +870,33 @@ npx skills remove i-have-adhd -g    # إذا ثُبّتت عالميًا
 ## كيف يعمل التنشيط
 
 1. **تم التثبيت، ولم يتم استدعاؤه.** في Claude Code، وQwen Code، وCodex، وGrok، لا يحدث شيء حتى تقوم باستدعاء المهارة بشكل صريح. يحترم Claude Code وQwen Code وGrok `disable-model-invocation: true` في `SKILL.md`؛ ويحترم Codex `policy.allow_implicit_invocation: false` في `agents/openai.yaml`. قد تقوم الأدوات الأخرى بتحميل وصف كل مهارة عند بدء التشغيل، وقد تنشّط المهارة من تلقاء نفسها.
-2. **أنت تستدعيه بشكل صريح.** اكتب `/i-have-adhd` في Claude Code أو Qwen Code أو Grok، أو `$i-have-adhd` في Codex. تبقى القواعد سارية لتلك الجلسة. يؤدي `stop adhd mode` أو `normal mode` إلى تعطيل الوضع.
-3. **أنشئ `~/.claude/.i-have-adhd-always`** (في Claude Code). يقوم الخطاف `SessionStart` بتحميل مجموعة القواعد الكاملة من الرسالة الأولى، في كل جلسة.
+2. **أنت تستدعيه بشكل صريح.** اكتب `/i-have-visual-adhd` في Claude Code أو Qwen Code أو Grok، أو `$i-have-visual-adhd` في Codex. تبقى القواعد سارية لتلك الجلسة. يؤدي `stop visual adhd mode` أو `normal mode` إلى تعطيل الوضع.
+3. **أنشئ `~/.claude/.i-have-visual-adhd-always`** (في Claude Code). يقوم الخطاف `SessionStart` بتحميل مجموعة القواعد الكاملة من الرسالة الأولى، في كل جلسة.
 4. **أضف مقتطف التشغيل الدائم أعلاه** (Grok، وCodex، وأدوات أخرى). يقرأ Grok كلاً من `~/.grok/AGENTS.md` و`~/.grok/rules/*.md`. يحافظ هذا على القواعد الأساسية ضمن السياق المستمر لوكيلك.
 
 في Claude Code، وQwen Code، وCodex، وGrok، لا يوجد حل وسط: إذا لم تُفعّله، فهو معطّل.
 
 ## استكشاف الأخطاء وإصلاحها
 
-**`/i-have-adhd` ليس في وضع الإكمال التلقائي.** أعد تشغيل الوكيل. تتم قراءة فهرس المكوّن الإضافي عند بدء التشغيل. في Grok، شغّل أيضًا `grok plugin enable i-have-adhd` وتأكد من أن التثبيت استخدم `--trust`.
+**`/i-have-visual-adhd` ليس في وضع الإكمال التلقائي.** أعد تشغيل الوكيل. تتم قراءة فهرس المكوّن الإضافي عند بدء التشغيل. في Grok، شغّل أيضًا `grok plugin enable i-have-visual-adhd` وتأكد من أن التثبيت استخدم `--trust`.
 
-**علامة التشغيل الدائم ليس لها أي تأثير.** قم بتحديث المكوّن الإضافي (`claude plugin marketplace update i-have-adhd` ثم `claude plugin update i-have-adhd@i-have-adhd`) وأعد التشغيل. تتم قراءة الخطافات عند بدء التشغيل، ويتطلب ملف العلامة إصدارًا من المكوّن الإضافي يتضمن `hooks/hooks.json`. لا يقرأ Grok ملف `~/.claude/.i-have-adhd-always`؛ ضع كتلة التشغيل الدائم بدلاً من ذلك في `~/.grok/AGENTS.md` أو `~/.grok/rules/i-have-adhd.md`.
+**علامة التشغيل الدائم ليس لها أي تأثير.** قم بتحديث المكوّن الإضافي (`claude plugin marketplace update i-have-visual-adhd` ثم `claude plugin update i-have-visual-adhd@i-have-visual-adhd`) وأعد التشغيل. تتم قراءة الخطافات عند بدء التشغيل، ويتطلب ملف العلامة إصدارًا من المكوّن الإضافي يتضمن `hooks/hooks.json`. لا يقرأ Grok ملف `~/.claude/.i-have-visual-adhd-always`؛ ضع كتلة التشغيل الدائم بدلاً من ذلك في `~/.grok/AGENTS.md` أو `~/.grok/rules/i-have-visual-adhd.md`.
 
 **فشل `claude plugin marketplace add`.** استخدم نموذج `owner/repo`. يجب أن يشير المسار المحلي إلى جذر المستودع، وليس إلى `.claude-plugin/`.
 
-**`grok plugin install` لا يُحدث أي أثر ظاهر.** أضف `--trust`، ثم شغّل `grok plugin enable i-have-adhd`، ثم ابدأ جلسة جديدة. تبقى مكوّنات Grok الإضافية معطّلة وغير موثوقة حتى تتم هاتان الخطوتان.
+**`grok plugin install` لا يُحدث أي أثر ظاهر.** أضف `--trust`، ثم شغّل `grok plugin enable i-have-visual-adhd`، ثم ابدأ جلسة جديدة. تبقى مكوّنات Grok الإضافية معطّلة وغير موثوقة حتى تتم هاتان الخطوتان.
 
-**تم التثبيت ولكن الردود لا تزال تبدأ بمقدمة.** افتح جلسة جديدة. إذا استمرت الإجابات في مخالفة القواعد، فشدّد الصياغة في `skills/i-have-adhd/SKILL.md`.
+**تم التثبيت ولكن الردود لا تزال تبدأ بمقدمة.** افتح جلسة جديدة. إذا استمرت الإجابات في مخالفة القواعد، فشدّد الصياغة في `skills/i-have-visual-adhd/SKILL.md`.
 
-**تريد قواعد مختلفة.** أنشئ نسخة متفرعة، وقم بتحرير `skills/i-have-adhd/SKILL.md`، ثم استبدل النسخة الأصلية بنسختك:
+**تريد قواعد مختلفة.** أنشئ نسخة متفرعة، وقم بتحرير `skills/i-have-visual-adhd/SKILL.md`، ثم استبدل النسخة الأصلية بنسختك:
 
 ```bash
-claude plugin uninstall i-have-adhd            # أزل النسخة الأصلية أولاً
-claude plugin marketplace remove i-have-adhd   # النسخة المتفرعة والأصلية تحملان الاسم نفسه
-claude plugin marketplace add <your-username>/i-have-adhd
-claude plugin install i-have-adhd@i-have-adhd
+claude plugin uninstall i-have-visual-adhd            # أزل النسخة الأصلية أولاً
+claude plugin marketplace remove i-have-visual-adhd   # النسخة المتفرعة والأصلية تحملان الاسم نفسه
+claude plugin marketplace add <your-username>/i-have-visual-adhd
+claude plugin install i-have-visual-adhd@i-have-visual-adhd
 ```
 
-أعد التشغيل، ثم أعد استدعاء `/i-have-adhd`.
+أعد التشغيل، ثم أعد استدعاء `/i-have-visual-adhd`.
 
 **المهارة مفقودة بعد `npx skills add`.** ابدأ محادثة جديدة مع الوكيل. تتم فهرسة المهارات عند بداية الجلسة. تأكد من وجود المجلد في المسار الذي يفحصه وكيلك (`~/.cursor/skills/` لـ Cursor، `.agents/skills/` لـ OpenCode) وأن الحقل `name` في ترويسة الملف (frontmatter) يتطابق مع اسم المجلد.

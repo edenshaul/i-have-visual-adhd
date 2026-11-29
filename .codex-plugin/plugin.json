@@ -1,13 +1,13 @@
 {
-  "name": "i-have-adhd",
+  "name": "i-have-visual-adhd",
   "version": "0.4.1",
   "description": "ADHD-friendly output shaping for Codex: action first, numbered steps, no tangents, and visible progress.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"
   },
-  "homepage": "https://github.com/ayghri/i-have-adhd",
-  "repository": "https://github.com/ayghri/i-have-adhd",
+  "homepage": "https://github.com/edenshaul/i-have-visual-adhd",
+  "repository": "https://github.com/edenshaul/i-have-visual-adhd",
   "license": "MIT",
   "keywords": [
     "adhd",
@@ -26,9 +26,9 @@
     "capabilities": [
       "Instructions"
     ],
-    "websiteURL": "https://github.com/ayghri/i-have-adhd",
+    "websiteURL": "https://github.com/edenshaul/i-have-visual-adhd",
     "defaultPrompt": [
-      "Use i-have-adhd for this task.",
+      "Use i-have-visual-adhd for this task.",
       "Make this answer action-first and easy to execute.",
       "Review this response for ADHD-friendly structure."
     ],
