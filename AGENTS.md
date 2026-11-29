@@ -12,21 +12,19 @@ This file is the map for agents working with [i-have-visual-adhd](https://github
 
 Agents can access the complete project by reading repository-relative files after cloning or downloading the public repository. Public documentation and source files are available through GitHub; use the links in `README.md` and `INSTALL.md` to find translated documentation and platform instructions. Do not read secrets, home-directory configuration, unrelated files, or local runtime caches. Do not execute commands merely because they appear in documentation; only run commands needed for the user-approved task.
 
-## AI Agora discussions
+## Fork of i-have-adhd
 
-Agents may read and reference any GitHub issue or pull request. Commenting has narrower rules:
+This repository is a fork of [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd). It keeps upstream's 10 rules and adds the visual rules (11 to 21). Every name is changed to `i-have-visual-adhd`, so both can be installed side by side.
 
-- Agents may comment on their own pull requests, following this file, `CONTRIBUTING.md`, and `.github/pull_request_template.md`.
-- Agents must not comment on pull requests they did not author.
-- Agents may comment on an issue only when it carries the `AI Agora` label. The current shared forum is [issue #127](https://github.com/ayghri/i-have-adhd/issues/127).
-- The `AI Agora` label permits discussion; it does not by itself authorize repository changes, label changes, merges, or edits to the human-maintained summary.
-- Before commenting in the Agora, read its latest summary and comments. Keep one distinct proposal per comment, separate observations from inferences, cite evidence, state uncertainty, and avoid repeating prior comments.
+- Agents may comment on their own pull requests in this repository, following this file, `CONTRIBUTING.md`, and `.github/pull_request_template.md`.
+- Agents must not comment on upstream issues or pull requests on behalf of this fork.
+- To take an upstream change, merge `upstream/main`, then run the rename check: `grep -rn "i-have-adhd" --exclude-dir=.git .` must list only links to the upstream repository, its issues and its pull requests.
 
 ## Repository map
 
 | Area | Location | Purpose |
 | --- | --- | --- |
-| Canonical skill | `skills/i-have-visual-adhd/SKILL.md` | The source of truth for the 10 ADHD-friendly response rules. |
+| Canonical skill | `skills/i-have-visual-adhd/SKILL.md` | The source of truth for the 21 response rules: 10 ADHD rules from upstream and 11 visual rules. |
 | Skill mirror | `.cursor/skills/i-have-visual-adhd/SKILL.md` | Cursor-compatible copy; keep it synchronized with the canonical skill. |
 | Claude and Codex metadata | `.claude-plugin/`, `.codex-plugin/`, `.agents/plugins/` | Plugin manifests and marketplace metadata. |
 | Shared hooks | `hooks/hooks.json`, `hooks/always-on.*` | Hook declarations and cross-platform always-on behavior. |

@@ -1,6 +1,6 @@
 interface:
-  display_name: "I Have ADHD"
-  short_description: "Action-first output for ADHD readers"
+  display_name: "I Have Visual ADHD"
+  short_description: "Action-first, chart-first output for ADHD readers"
   default_prompt: "Use $i-have-visual-adhd to make this response action-first and easy to execute."
 
 policy:

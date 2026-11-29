@@ -1,14 +1,14 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "i-have-visual-adhd",
-  "description": "Shape Claude Code output for an ADHD reader. Action-first, numbered steps, no tangents.",
+  "description": "Shape Claude Code output for an ADHD reader. Action-first, numbered steps, no tangents, text charts.",
   "owner": {
     "name": "Ayoub G."
   },
   "plugins": [
     {
       "name": "i-have-visual-adhd",
-      "description": "Action-first, ADHD-friendly output shaping for Claude Code.",
+      "description": "Action-first, chart-first, ADHD-friendly output shaping for Claude Code.",
       "source": "./",
       "category": "productivity"
     }

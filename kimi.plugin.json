@@ -1,7 +1,7 @@
 {
   "name": "i-have-visual-adhd",
   "version": "0.4.1",
-  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible.",
+  "description": "Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible, explain with text charts.",
   "license": "MIT",
   "homepage": "https://github.com/edenshaul/i-have-visual-adhd",
   "skills": "./skills/",
@@ -9,7 +9,7 @@
     "skill": "i-have-visual-adhd"
   },
   "interface": {
-    "displayName": "I Have ADHD",
+    "displayName": "I Have Visual ADHD",
     "shortDescription": "ADHD-friendly output shaping for Kimi Code CLI"
   }
 }

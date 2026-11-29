@@ -1,7 +1,7 @@
 {
   "name": "i-have-visual-adhd",
   "version": "0.4.1",
-  "description": "Shape output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible.",
+  "description": "Shape output for an ADHD reader: lead with the next action, number steps, suppress tangents, restate state, make wins visible, explain with text charts.",
   "author": {
     "name": "Ayoub G.",
     "url": "https://github.com/ayghri"

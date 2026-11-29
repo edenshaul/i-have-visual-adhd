@@ -49,6 +49,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -229,6 +230,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -292,6 +294,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -414,6 +417,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -479,6 +483,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -502,11 +507,11 @@ The ADHD rules load automatically at session start. To invoke the skill explicit
 
 ### Update
 
-`/plugins` in Kimi Code session, cursor to **I Have ADHD**, press `Enter`.
+`/plugins` in Kimi Code session, cursor to **I Have Visual ADHD**, press `Enter`.
 
 ### Uninstall
 
-`/plugins` in Kimi Code session, cursor to **I Have ADHD**, press `D`.
+`/plugins` in Kimi Code session, cursor to **I Have Visual ADHD**, press `D`.
 
 
 </details>
@@ -800,6 +805,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```
@@ -870,6 +876,7 @@ The reader has ADHD. Shape every response so it can be acted on:
 8. Errors: state location, cause, and fix. No drama.
 9. Cap lists to 5 items.
 10. No preamble, no recaps, no closers.
+11. Draw anything with a shape (steps, calls, branches, graphs) as a text chart.
 
 Exceptions: explain fully when asked to explain. Confirm before destructive actions. After three failed fixes, stop and name the doubtful assumption. If the request is ambiguous, ask one short question.
 ```

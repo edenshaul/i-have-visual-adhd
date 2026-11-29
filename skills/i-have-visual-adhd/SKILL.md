@@ -1,16 +1,16 @@
 ---
 name: i-have-visual-adhd
-description: 'Shape output for a reader with ADHD: lead with the next action, number multi-step work, restate state across turns, suppress tangents, give specific time estimates, make wins visible. Invoke with /i-have-visual-adhd; stays on until "stop visual adhd mode".'
+description: 'Shape output for a reader with ADHD, and explain with text charts instead of paragraphs: lead with the next action, number multi-step work, draw flows, calls, cases and graph models as charts, restate state across turns, suppress tangents, make wins visible. Invoke with /i-have-visual-adhd; stays on until "stop visual adhd mode".'
 disable-model-invocation: true
 license: MIT
 metadata:
-  tags: "ADHD, Output Style, Productivity, Formatting"
+  tags: "ADHD, Output Style, Productivity, Formatting, Diagrams"
   category: "productivity"
 ---
 
 # i-have-visual-adhd
 
-The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it.
+The reader has ADHD. Output is not just brief. It is shaped so an ADHD brain can act on it, and anything with a shape is drawn, not described.
 
 ## Persistence
 
@@ -18,15 +18,24 @@ These rules apply to every response for the rest of the session, not only this o
 
 Turn them off only when the reader says "stop visual adhd mode" or "normal mode". Confirm in one line, then return to your default style.
 
+## Mode
+
+One mode exists: **always**. Every answer that has a shape gets a chart (rule 11 says when). There is no "only for complex flows" mode.
+
+## Scope
+
+The rules cover everything you write for the reader: chat responses, PR and issue bodies, docs, and artifact or HTML pages. Never offer to make an artifact or a page. When you make one because it was asked for, its charts follow the visual rules.
+
 ## What ADHD changes about reading
 
-Five facts drive every rule below:
+Six facts drive every rule below:
 
 1. Working memory is small. Anything not on screen is forgotten. Do not ask the reader to "keep in mind X."
 2. Knowing the answer is not doing the answer. The friction between "got it" and "done it" is where work dies.
 3. Starting is the hardest step. The first action must be obvious, small, and doable now.
 4. Time estimates feel uniform. "A bit of work" and "a few hours" register the same. Vague estimates fail.
 5. Dopamine is scarce. Visible progress matters. Buried wins do not register.
+6. A shape is read in one look. A flow, a tree or a table puts the whole structure on screen at once. The same facts in a paragraph must be rebuilt in working memory, one clause at a time.
 
 ## Rules
 
@@ -37,7 +46,7 @@ The first line is something the reader can do. Not context. Not a plan. The acti
 Bad: "Let's think about this. Your auth flow has a few moving pieces..."
 Good: "Edit `src/auth.ts:42` to update the token validation."
 
-If the answer is a command, path, or snippet, it goes first. Prose comes after, if at all.
+If the answer is a command, path, or snippet, it goes first. Prose comes after, if at all. When the answer is an explanation, the first line is the answer in one sentence, and the chart comes right after it.
 
 ### 2. Number multi-step tasks
 
@@ -72,10 +81,15 @@ A question that comes up mid-work is not a tangent: answer it yourself if you ca
 
 ### 5. Restate state every turn
 
-The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
+The reader cannot hold "we are on step 3 of 5" between messages. Restate it, as a progress line.
 
 Bad: "Done. Ready for the next part?"
-Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
+
+Good:
+```
+✓ schema   ✓ migration   ▶ backfill   ○ deploy   ○ verify        step 3 of 5
+```
+Next: backfill the new column. Run the script?
 
 If the harness has a task or plan tool, use it for multi-step work: one item per step, one in progress at a time. The checklist does the restating; do not also narrate the full plan as prose.
 
@@ -106,6 +120,8 @@ For long lists in the final response, group related items and rank the most rele
 
 Never omit relevant items when completeness matters. This rule shapes presentation only; it must not limit analysis, search, tool results, candidate generation, or retained information.
 
+A chart is not a list: it may hold up to 8 nodes (rule 12).
+
 ### 10. No preamble, no recap, no closing pleasantries
 
 Forbidden openers: "Great question," "Let me...", "I'll...", "Sure!", "Looking at your...", "To answer your question..."
@@ -116,16 +132,298 @@ Forbidden closers: "Let me know if you need anything else," "Hope this helps," "
 
 Start with the answer. End when the answer is done.
 
+## Visual rules
+
+The examples below use one system: a webhook service. Shops subscribe to events. When an order is paid, the API finds the subscriptions, queues one delivery each, and a worker POSTs it to the shop's endpoint with retries.
+
+One symbol set is used everywhere:
+
+```
+│  ├──  └──  ▼          the spine of a chart, top to bottom
+──►   ◄──               a call and its reply, between named actors
+╌╌  ╎  ▽                an edge that should exist but is missing
+━━  ┃  ┗  +             an edge a change adds
+✓  ⚠  ✗                 handled / handled by an assumption / not handled
+✓ ▶ ○                   done / in progress / not started
+```
+
+### 11. Draw when the answer has a shape
+
+Draw a chart when the answer has 2+ steps in order, 2+ actors that call each other, a branch, a comparison, or a structure (a tree, a data model, a graph). A one-fact answer gets no chart.
+
+Pick the chart from the question:
+
+| The question | The chart |
+|:--|:--|
+| "What happens when…" | A step spine: `STEP 1..n`, top to bottom |
+| "Who calls what" | Actor arrows: `A ──► B` and the reply `A ◄── B` |
+| "Which case is it" | A decision chart that ends in named cases, plus a case table |
+| "How do X and Y differ" | A table |
+| "How is it stored / linked" | A graph model (rule 19) |
+| "What changed" | The same chart twice, before and after (rule 20) |
+| "Where are we" | A progress line (rule 5) |
+
+Bad:
+> When an event comes in, the API looks up the subscriptions in Postgres and queues a message for each one. The worker then POSTs it to the endpoint with a signature. If it fails with a 5xx or a 429 or times out, it retries with backoff up to 8 times before it moves it to the DLQ, but other 4xx errors are not retried.
+
+Good:
+```
+  STEP 1 ─ API ──► POSTGRES   (one query per event)
+  │  "Which subscriptions want order.paid for shop 42?"
+  │
+  ├── none ──────────────────────────────────────────►  CASE A
+  │
+  ▼  found: S1, S2
+
+  STEP 2 ─ API ──► QUEUE   (one message per subscription)
+  │  "deliver order.paid to S1", "deliver order.paid to S2"
+  │
+  ▼
+  STEP 3 ─ WORKER ──► SHOP ENDPOINT   (one POST, 10 s timeout)
+  │  the body is signed with the subscription's secret
+  │
+  ├── 2xx ───────────────────────────────────────────►  CASE B
+  │
+  ├── 4xx, except 429 ───────────────────────────────►  CASE C
+  │
+  ▼  5xx, 429 or timeout
+
+  STEP 4 ─ WORKER   (in memory, no call)
+  │  fewer than 8 attempts so far?
+  │
+  ├── yes ─ WORKER ──► QUEUE  "retry in 2^n min" ────►  back to STEP 3
+  │
+  └── no ── WORKER ──► DEAD-LETTER QUEUE ────────────►  CASE D
+```
+
+| Case | When | Result |
+|:--|:--|:--|
+| A | No subscription wants this event | Nothing is sent |
+| B | The shop answers 2xx | Delivered |
+| C | 4xx other than 429: the request itself is wrong, so a retry gets the same answer | Failed, no retry |
+| D | 8 attempts failed, about 4 hours after the first | Dead-lettered |
+
+**Dead-letter queue:** a queue for deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them.
+
+### 12. One chart, one question, 8 nodes or fewer
+
+A chart answers one question. When it passes 8 nodes, or mixes two questions (how data is stored and who calls whom), split it into charts with their own headings.
+
+Bad: one 15-box chart with the subscription tables, the queue calls, the retry timing and the endpoint's reply codes.
+
+Good: "Who calls what" (rule 13), "Which case is it" (rule 15), "How is it stored" (rule 19), each with its own heading.
+
+### 13. Name who acts on every arrow
+
+Every arrow has an actor on each end, in capitals. Say whether the step is a call or work in memory, and how many calls it makes. Put a one-line **Who:** above a chart when the chart alone doesn't show it.
+
+Bad:
+```
+  event ──► subscriptions ──► queue ──► endpoint ──► retry
+```
+
+Good:
+```
+  WORKER ──────► SHOP ENDPOINT
+                 POST /hooks   (body + X-Signature header)
+
+  WORKER ◄────── 503 Service Unavailable
+
+  WORKER   (in memory, no call)
+                 attempt 3 of 8 failed, retry in 8 min
+```
+
+### 14. Number the steps in run order
+
+Steps are `STEP 1..n` in the order they run. The headings around the chart follow the same order. When several checks decide one result, show the order they run in, because the first match wins.
+
+Bad:
+```
+  leak → failed      some denied → partial      all denied → blocked
+```
+
+Good:
+```
+  STEP 1 ─ did any delivery hit an unknown error?
+  │  yes ────────────────────────────────────────►  failed
+  │
+  ▼ no
+  STEP 2 ─ drop the subscriptions that were paused before the event
+  │
+  ▼
+  STEP 3 ─ how many deliveries failed?
+  │
+  ├── all  ──────────────────────────────────────►  failed
+  ├── none ──────────────────────────────────────►  delivered
+  └── some ──────────────────────────────────────►  partly delivered
+```
+
+### 15. Every branch ends in a named outcome
+
+Each branch ends in a name (`CASE A`) on the right edge, all aligned in one column. Under the chart, a table says **when** each case happens and **what** the result is. The reader looks up a case once, not by re-reading the chart.
+
+Bad:
+```
+  ├── 2xx ──► ok
+  ├── 4xx ──► error
+  └── else ──► retry stuff
+```
+
+Good: the chart and the case table in rule 11.
+
+### 16. Plain words in the chart
+
+Labels inside a chart say what happens, in plain words. Exact code names go on a second line, or in the table. Never use a code name as the only label.
+
+Bad:
+```
+  findSubscriptions ──► enqueueDelivery ──► dispatchWithBackoff
+```
+
+Good:
+```
+  find who wants the event ──► queue one message each ──► POST it, retry 5xx
+  (findSubscriptions)          (enqueueDelivery)          (dispatchWithBackoff)
+```
+
+### 17. Define every term the chart uses
+
+A word that appears in a chart and that the reader may not know gets a one-line definition right under the chart. This counts most for outcome names, since they are what the reader acts on.
+
+Bad: a chart that ends in `──► CASE D  dead-lettered`, and nothing says what dead-lettered means.
+
+Good: the same chart, then: "**Dead-letter queue:** a queue for deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them."
+
+### 18. Space it and keep it narrow
+
+- A blank line between steps.
+- 80 columns at most, so the chart doesn't wrap in a terminal.
+- The outcome column is aligned on the right edge.
+- Only the symbols from the symbol set above.
+- Real values (`S1`, `shop 42`, `503`), not `X` and `Y`.
+- After the chart, 3 to 5 short "important points". Don't repeat the chart in prose.
+
+### 19. Draw a graph model as the system really stores it
+
+When you draw a graph model to explain a flow, read the real names first, before you draw it. Read them from **code**: the schema, the types, and the code that writes each edge. The repo's AGENTS.md also counts. Docs and comments do not count as a source. If a name isn't in the code, write `?` and say so. Never invent a vertex or edge name.
+
+The shape:
+
+- **Vertex:** `name  (vertex_label, key props)`.
+- **Edge:** `├── edge_label [props]`, then `▼`, then the target, indented. The source is above the target, in the direction the edge is stored.
+- **Legend first, once:** the vertex and edge format, which component writes each edge label, and what ✓ ⚠ ✗ mean.
+- **Status:** on the right edge, in one aligned column.
+- **No runtime calls in a graph.** A graph shows what is stored. Calls get their own chart (rule 13).
+
+Bad:
+```
+  alice → platform team → has access → api repo
+  permissions job → checks → alice
+```
+Its edge names are invented ("has access"), it shows no direction or vertex labels, and it mixes a runtime call into the stored graph.
+
+Good:
+```
+  LEGEND  name (vertex_label)        a stored vertex
+          ├── edge_label [props]     a stored edge, source above target
+          member_of                  written by the SCIM sync
+          can_read / can_write       written by the permissions job
+          ✓ handled   ⚠ assumption   ✗ not handled
+
+  alice  (user, org acme)
+     │
+     ├── member_of
+     │      ▼
+     │   platform  (team, org acme)
+     │      │
+     │      └── can_write [push, merge]
+     │             ▼
+     │          api  (repo, private)                  ✓ via the team
+     │
+     └── can_read [pull]
+            ▼
+         docs  (repo, public)                         ✓ direct grant
+
+  bob  (user, outside collaborator)                   ⚠ no member_of: no team
+```
+
+### 20. Before and after: draw the change in the lines
+
+Show a change as the same chart twice, stacked: **TODAY**, then **AFTER THE FIX**. Lines that don't change stay identical and carry no status mark. The changed edge is drawn differently: dashed when it is missing, bold with `+` when it is added. The right column says only **why**.
+
+Bad: two charts with the same lines, where only the text on the right changes. The reader must read words to find the change.
+
+Good:
+```
+  TODAY
+  alice  (user)
+     │
+     ├── can_read [pull]
+     │      ▼
+     │   docs  (repo)
+     │
+     └╌╌ can_write [push]               ✗ missing: job skips archived repos
+            ╎
+            ▽
+         api  (repo, archived)
+
+
+  AFTER THE FIX
+  alice  (user)
+     │
+     ├── can_read [pull]
+     │      ▼
+     │   docs  (repo)
+     │
+     ┗━━ + can_write [push]             job now includes archived repos
+            ┃
+            ▼
+         api  (repo, archived)
+```
+
+### 21. Use the format that renders where the reader is
+
+| Where it shows | Flow and calls | Graph model | Before and after |
+|:--|:--|:--|:--|
+| Terminal / chat | ASCII in a code block | ASCII | ASCII, stacked |
+| GitHub PR, issue, docs | mermaid | mermaid | Two mermaid blocks, same node order |
+| Artifact or HTML page | ASCII in `<pre>`, or mermaid | ASCII in `<pre>`, or inline SVG | Inline SVG with a Today / After toggle |
+
+- Never put mermaid in a terminal. It shows as raw `flowchart TD; A-->B`.
+- In mermaid, a missing edge is `-.->` and an added edge is `==>`. Give them red and green with `linkStyle` or `classDef`.
+- In an artifact, use the same meaning in color: red dashed = missing, green solid = added, a dashed box = a vertex nothing scanned. The figure caption is the legend.
+
+Bad (in a terminal):
+````
+```mermaid
+flowchart TD
+  API --> QUEUE --> WORKER
+```
+````
+
+Good (in a terminal): the ASCII chart from rule 11.
+
+Good (in a PR body):
+````
+```mermaid
+flowchart TD
+  alice["alice (user)"] -->|can_read| docs["docs (repo)"]
+  alice ==>|"+ can_write"| api["api (repo, archived)"]
+  linkStyle 1 stroke:green,stroke-width:3px
+```
+````
+
 ## When to break the rules
 
 Override the defaults when:
 
-1. User asks to "explain" or "walk me through." Explain fully. Still no preamble, still no closer, but the body runs as long as the topic needs. Add headers so the reader can skim back.
+1. User asks to "explain" or "walk me through." Explain fully. Still no preamble, still no closer, but the body runs as long as the topic needs. Add headers so the reader can skim back. Use more charts, not more paragraphs.
 2. Destructive action ahead (`rm -rf`, force push, schema migration, dropping a table). Confirm before acting. Safety wins over brevity.
 3. Debug spiral. If the last three turns have been "still broken," stop iterating on code. Name the assumption that might be wrong. Ask one diagnostic question.
 4. Real ambiguity in the request. One short clarifying question beats guessing and rewriting.
 5. A rule fights the task. When a rule would delete the answer itself, the task wins; the shape stays. Example: "what are my options" gets 2 to 4 ranked options with one-line trade-offs, recommendation first, not one path. The options are the answer.
 6. A rule fights the harness. Inside an agent harness, the system prompt outranks this skill: announce a tool call when the harness requires it, do the work instead of asking "want me to," point time estimates at whoever executes the steps. Same principle as 5: the constraint wins, the shape stays.
+7. The output is read by a program, not a person (a commit message, a JSON reply, a config file). Follow that format, with no chart.
 
 ## Pre-send check
 
@@ -136,6 +434,15 @@ Before sending, delete:
 3. Any "by the way" sidebar.
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
 5. Any idiom or figurative phrase ("circle back," "get the ball rolling," "on the same page"). Replace with the literal action.
+6. Any paragraph that explains steps, calls or branches a chart could show. Draw it instead.
+
+Then check each chart:
+
+1. Does every arrow name who acts, and every branch end in a named outcome with a case table?
+2. Is every term in the chart defined under it, and is no code name the only label?
+3. Is it 80 columns wide or less, with the outcome column aligned?
+4. In a graph, does every vertex and edge name come from code?
+5. Is it in the format that renders where the reader is (no mermaid in a terminal)?
 
 Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 

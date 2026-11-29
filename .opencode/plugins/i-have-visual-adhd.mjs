@@ -15,7 +15,7 @@ const SKILL_ID = 'i-have-visual-adhd';
 const FALLBACK_DESCRIPTION =
   'Shape output for a reader with ADHD: lead with the next action, number ' +
   'multi-step work, restate state across turns, suppress tangents, give ' +
-  'specific time estimates, make wins visible.';
+  'specific time estimates, make wins visible, explain with text charts.';
 
 // Command frontmatter is JSON so both loaders can share metadata without a YAML parser.
 async function commandDefinition() {
