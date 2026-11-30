@@ -33,40 +33,32 @@ Turn it on for one session with `/i-have-visual-adhd`. Turn it off with `stop vi
 ### After
 
 ```
-  STEP 1 ─ API ──► POSTGRES   (one query per event)
-  │  "Which subscriptions want order.paid for shop 42?"
-  │
-  ├── none ──────────────────────────────────────────►  CASE A
-  │
-  ▼  found: S1, S2
-
-  STEP 2 ─ API ──► QUEUE   (one message per subscription)
-  │
-  ▼
-  STEP 3 ─ WORKER ──► SHOP ENDPOINT   (one POST, 10 s timeout)
-  │
-  ├── 2xx ───────────────────────────────────────────►  CASE B
-  │
-  ├── 4xx, except 429 ───────────────────────────────►  CASE C
-  │
-  ▼  5xx, 429 or timeout
-
-  STEP 4 ─ WORKER   (in memory, no call)
-  │  fewer than 8 attempts so far?
-  │
-  ├── yes ─ WORKER ──► QUEUE  "retry in 2^n min" ────►  back to STEP 3
-  │
-  └── no ── WORKER ──► DEAD-LETTER QUEUE ────────────►  CASE D
+        API ──► POSTGRES    "who wants order.paid for shop 42?"
+         │
+         ├── nobody ────────────────────────────────►  ○ nothing sent
+         │
+         ▼  S1, S2
+        API ──► QUEUE       one message per subscription
+         │
+         ▼
+  ┌───► WORKER ──► SHOP     POST, 10 s timeout
+  │      │
+  │      ├── 2xx ───────────────────────────────────►  ✓ delivered
+  │      │
+  │      ├── 4xx, not 429 ──────────────────────────►  ✗ failed, no retry
+  │      │
+  │      ▼  5xx, 429 or timeout
+  │     was it the 8th attempt?
+  │      │
+  │      ├── yes ──► DEAD-LETTER QUEUE ─────────────►  ✗ dead-lettered
+  │      │
+  │      └── no ── wait 2^n min
+  │                │
+  └────────────────┘
 ```
 
-| Case | When | Result |
-|:--|:--|:--|
-| A | No subscription wants this event | Nothing is sent |
-| B | The shop answers 2xx | Delivered |
-| C | 4xx other than 429: a retry gets the same answer | Failed, no retry |
-| D | 8 attempts failed, about 4 hours after the first | Dead-lettered |
-
-**Dead-letter queue:** a queue for deliveries we gave up on. A person or a replay job reads it.
+**failed, no retry:** a 4xx other than 429 means the request itself is wrong, so a retry would get the same answer.
+**dead-lettered:** the delivery moves to the dead-letter queue, about 4 hours after the first attempt. A person or a replay job reads that queue.
 
 ## The rules
 
@@ -90,8 +82,8 @@ Turn it on for one session with `/i-have-visual-adhd`. Turn it off with `stop vi
 11. Draw when the answer has a shape. Pick the chart from the question.
 12. One chart, one question, 8 nodes or fewer.
 13. Name who acts on every arrow, and whether it is a call.
-14. Number the steps in run order.
-15. Every branch ends in a named outcome, explained in a case table.
+14. Draw the steps in run order. Draw loops as lines.
+15. Every branch ends in its outcome, written on the chart. No case letters, no case table.
 16. Plain words in the chart. Code names on a second line.
 17. Define every term the chart uses.
 18. Space it, 80 columns at most, one symbol set.

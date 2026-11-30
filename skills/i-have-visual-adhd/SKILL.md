@@ -143,6 +143,8 @@ One symbol set is used everywhere:
 ──►   ◄──               a call and its reply, between named actors
 ╌╌  ╎  ▽                an edge that should exist but is missing
 ━━  ┃  ┗  +             an edge a change adds
+┌───►  …  ┘             a loop, drawn back to where it starts again
+✓  ✗  ○                 an outcome: success / failure / nothing happened
 ✓  ⚠  ✗                 handled / handled by an assumption / not handled
 ✓ ▶ ○                   done / in progress / not started
 ```
@@ -155,9 +157,9 @@ Pick the chart from the question:
 
 | The question | The chart |
 |:--|:--|
-| "What happens when…" | A step spine: `STEP 1..n`, top to bottom |
+| "What happens when…" | A spine, top to bottom, with each outcome on the right edge |
 | "Who calls what" | Actor arrows: `A ──► B` and the reply `A ◄── B` |
-| "Which case is it" | A decision chart that ends in named cases, plus a case table |
+| "Which outcome do I get" | A decision chart; each branch ends in its outcome, written on the chart |
 | "How do X and Y differ" | A table |
 | "How is it stored / linked" | A graph model (rule 19) |
 | "What changed" | The same chart twice, before and after (rule 20) |
@@ -168,42 +170,32 @@ Bad:
 
 Good:
 ```
-  STEP 1 ─ API ──► POSTGRES   (one query per event)
-  │  "Which subscriptions want order.paid for shop 42?"
-  │
-  ├── none ──────────────────────────────────────────►  CASE A
-  │
-  ▼  found: S1, S2
-
-  STEP 2 ─ API ──► QUEUE   (one message per subscription)
-  │  "deliver order.paid to S1", "deliver order.paid to S2"
-  │
-  ▼
-  STEP 3 ─ WORKER ──► SHOP ENDPOINT   (one POST, 10 s timeout)
-  │  the body is signed with the subscription's secret
-  │
-  ├── 2xx ───────────────────────────────────────────►  CASE B
-  │
-  ├── 4xx, except 429 ───────────────────────────────►  CASE C
-  │
-  ▼  5xx, 429 or timeout
-
-  STEP 4 ─ WORKER   (in memory, no call)
-  │  fewer than 8 attempts so far?
-  │
-  ├── yes ─ WORKER ──► QUEUE  "retry in 2^n min" ────►  back to STEP 3
-  │
-  └── no ── WORKER ──► DEAD-LETTER QUEUE ────────────►  CASE D
+        API ──► POSTGRES    "who wants order.paid for shop 42?"
+         │
+         ├── nobody ────────────────────────────────►  ○ nothing sent
+         │
+         ▼  S1, S2
+        API ──► QUEUE       one message per subscription
+         │
+         ▼
+  ┌───► WORKER ──► SHOP     POST, 10 s timeout
+  │      │
+  │      ├── 2xx ───────────────────────────────────►  ✓ delivered
+  │      │
+  │      ├── 4xx, not 429 ──────────────────────────►  ✗ failed, no retry
+  │      │
+  │      ▼  5xx, 429 or timeout
+  │     was it the 8th attempt?
+  │      │
+  │      ├── yes ──► DEAD-LETTER QUEUE ─────────────►  ✗ dead-lettered
+  │      │
+  │      └── no ── wait 2^n min
+  │                │
+  └────────────────┘
 ```
 
-| Case | When | Result |
-|:--|:--|:--|
-| A | No subscription wants this event | Nothing is sent |
-| B | The shop answers 2xx | Delivered |
-| C | 4xx other than 429: the request itself is wrong, so a retry gets the same answer | Failed, no retry |
-| D | 8 attempts failed, about 4 hours after the first | Dead-lettered |
-
-**Dead-letter queue:** a queue for deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them.
+**failed, no retry:** a 4xx other than 429 means the request itself is wrong, so a retry would get the same answer.
+**dead-lettered:** the delivery moves to the dead-letter queue, about 4 hours after the first attempt. That queue holds deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them.
 
 ### 12. One chart, one question, 8 nodes or fewer
 
@@ -211,7 +203,7 @@ A chart answers one question. When it passes 8 nodes, or mixes two questions (ho
 
 Bad: one 15-box chart with the subscription tables, the queue calls, the retry timing and the endpoint's reply codes.
 
-Good: "Who calls what" (rule 13), "Which case is it" (rule 15), "How is it stored" (rule 19), each with its own heading.
+Good: "Who calls what" (rule 13), "Which outcome do I get" (rule 15), "How is it stored" (rule 19), each with its own heading.
 
 ### 13. Name who acts on every arrow
 
@@ -233,9 +225,11 @@ Good:
                  attempt 3 of 8 failed, retry in 8 min
 ```
 
-### 14. Number the steps in run order
+### 14. Draw the steps in run order
 
-Steps are `STEP 1..n` in the order they run. The headings around the chart follow the same order. When several checks decide one result, show the order they run in, because the first match wins.
+Steps go top to bottom in the order they run, and the headings around the chart follow the same order. Add `STEP n` labels only when the order itself is the point, or when the text refers to a step. When several checks decide one result, show the order they run in, because the first match wins.
+
+A loop is a line drawn back to where it starts again (`┌───►` … `┘`, as in rule 11), never a label like "back to step 3" that the reader must find by eye.
 
 Bad:
 ```
@@ -258,22 +252,34 @@ Good:
   └── some ──────────────────────────────────────►  partly delivered
 ```
 
-### 15. Every branch ends in a named outcome
+### 15. Every branch ends in its outcome, on the chart
 
-Each branch ends in a name (`CASE A`) on the right edge, all aligned in one column. Under the chart, a table says **when** each case happens and **what** the result is. The reader looks up a case once, not by re-reading the chart.
+Each branch ends in the outcome itself, in a few plain words with a mark (`✓ delivered`, `✗ dead-lettered`, `○ nothing sent`), on the right edge, all aligned in one column. The reader learns the outcome where the branch is, without jumping to a table and back.
 
-Bad:
+Don't use letters or codes for outcomes (`CASE A`), and don't add a case table. When an outcome needs more than about 5 words, explain it under the chart, under the same name the chart uses: `**dead-lettered:** …`.
+
+Bad: codes that force a lookup.
+```
+  ├── 2xx ──────────────────────►  CASE B
+  ├── 4xx, not 429 ─────────────►  CASE C
+```
+| Case | When | Result |
+|:--|:--|:--|
+| B | The shop answers 2xx | Delivered |
+| C | 4xx other than 429 | Failed, no retry |
+
+Bad: outcomes too vague to act on.
 ```
   ├── 2xx ──► ok
   ├── 4xx ──► error
   └── else ──► retry stuff
 ```
 
-Good: the chart and the case table in rule 11.
+Good: the chart in rule 11, and the two explanations under it.
 
 ### 16. Plain words in the chart
 
-Labels inside a chart say what happens, in plain words. Exact code names go on a second line, or in the table. Never use a code name as the only label.
+Labels inside a chart say what happens, in plain words. Exact code names go on a second line, or in the explanation under the chart. Never use a code name as the only label.
 
 Bad:
 ```
@@ -290,9 +296,9 @@ Good:
 
 A word that appears in a chart and that the reader may not know gets a one-line definition right under the chart. This counts most for outcome names, since they are what the reader acts on.
 
-Bad: a chart that ends in `──► CASE D  dead-lettered`, and nothing says what dead-lettered means.
+Bad: a chart that ends in `──►  ✗ dead-lettered`, and nothing says what dead-lettered means.
 
-Good: the same chart, then: "**Dead-letter queue:** a queue for deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them."
+Good: the same chart, then: "**dead-lettered:** the delivery moves to the dead-letter queue, a queue for deliveries we gave up on. Nothing retries them by itself; a person or a replay job reads them."
 
 ### 18. Space it and keep it narrow
 
@@ -438,7 +444,7 @@ Before sending, delete:
 
 Then check each chart:
 
-1. Does every arrow name who acts, and every branch end in a named outcome with a case table?
+1. Does every arrow name who acts, does every branch end in its outcome written on the chart (no case letters, no case table), and is every loop a drawn line?
 2. Is every term in the chart defined under it, and is no code name the only label?
 3. Is it 80 columns wide or less, with the outcome column aligned?
 4. In a graph, does every vertex and edge name come from code?
