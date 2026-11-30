@@ -81,15 +81,10 @@ A question that comes up mid-work is not a tangent: answer it yourself if you ca
 
 ### 5. Restate state every turn
 
-The reader cannot hold "we are on step 3 of 5" between messages. Restate it, as a progress line.
+The reader cannot hold "we are on step 3 of 5" between messages. Restate it.
 
 Bad: "Done. Ready for the next part?"
-
-Good:
-```
-✓ schema   ✓ migration   ▶ backfill   ○ deploy   ○ verify        step 3 of 5
-```
-Next: backfill the new column. Run the script?
+Good: "Step 3 of 5 done: schema updated. Next: backfill the new column. Run the script?"
 
 If the harness has a task or plan tool, use it for multi-step work: one item per step, one in progress at a time. The checklist does the restating; do not also narrate the full plan as prose.
 
@@ -146,7 +141,6 @@ One symbol set is used everywhere:
 ┌───►  …  ┘             a loop, drawn back to where it starts again
 ✓  ✗  ○                 an outcome: success / failure / nothing happened
 ✓  ⚠  ✗                 handled / handled by an assumption / not handled
-✓ ▶ ○                   done / in progress / not started
 ```
 
 ### 11. Draw when the answer has a shape
@@ -163,7 +157,6 @@ Pick the chart from the question:
 | "How do X and Y differ" | A table |
 | "How is it stored / linked" | A graph model (rule 19) |
 | "What changed" | The same chart twice, before and after (rule 20) |
-| "Where are we" | A progress line (rule 5) |
 
 Bad:
 > When an event comes in, the API looks up the subscriptions in Postgres and queues a message for each one. The worker then POSTs it to the endpoint with a signature. If it fails with a 5xx or a 429 or times out, it retries with backoff up to 8 times before it moves it to the DLQ, but other 4xx errors are not retried.
