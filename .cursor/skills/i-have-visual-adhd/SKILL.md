@@ -134,8 +134,10 @@ The examples below use one system: a webhook service. Shops subscribe to events.
 One symbol set is used everywhere:
 
 ```
-│  ├──  └──  ▼          the spine of a chart, top to bottom
+│  ├──  └──  ▼          the spine; ▼ only where control passes on
 ──►   ◄──               a call and its reply, between named actors
+1  2  3                 steps that only follow in time, no arrow between
+· · · later · · ·       time passes; nothing calls the next step
 ╌╌  ╎  ▽                an edge that should exist but is missing
 ━━  ┃  ┗  +             an edge a change adds
 ┌───►  …  ┘             a loop, drawn back to where it starts again
@@ -152,7 +154,7 @@ Pick the chart from the question:
 | The question | The chart |
 |:--|:--|
 | "What happens when…" | A spine, top to bottom, with each outcome on the right edge |
-| "Who calls what" | Actor arrows: `A ──► B` and the reply `A ◄── B` |
+| "Who calls what" | Actor arrows: `A ──► B` and the reply `A ◄── B`; a sequence chart for 2 to 4 actors (rule 14) |
 | "Which outcome do I get" | A decision chart; each branch ends in its outcome, written on the chart |
 | "How do X and Y differ" | A table |
 | "How is it stored / linked" | A graph model (rule 19) |
@@ -218,11 +220,69 @@ Good:
                  attempt 3 of 8 failed, retry in 8 min
 ```
 
-### 14. Draw the steps in run order
+### 14. Draw the steps in run order, with arrows only for calls
 
-Steps go top to bottom in the order they run, and the headings around the chart follow the same order. Add `STEP n` labels only when the order itself is the point, or when the text refers to a step. When several checks decide one result, show the order they run in, because the first match wins.
+Steps go top to bottom in the order they run, and the headings around the chart follow the same order. An arrow says that something calls, sends or passes control. Steps that only happen one after another get no arrow between them, or the reader thinks one step triggers the next.
 
-A loop is a line drawn back to where it starts again (`┌───►` … `┘`, as in rule 11), never a label like "back to step 3" that the reader must find by eye.
+- `──►` is a call or a message between two named actors.
+- `▼` only where control really passes on: the same actor goes on with the result (a decision, a retry), or a message goes to whoever reads it.
+- Steps that only follow in time get a number (`1`, `2`, `3`) and no line between them.
+- A time gap is a labeled dotted line across the chart: `· · · days later, a customer pays · · ·`.
+- A loop is a line drawn back to where it starts again (`┌───►` … `┘`, as in rule 11), never a label like "back to step 3" that the reader must find by eye.
+
+Bad: `▼` between steps that don't call each other. It reads as "storing S1 makes the worker POST", but the POST comes days later, when a customer pays.
+```
+  SHOP OWNER ──► API           create subscription S1 for order.paid
+   │
+   ▼
+  API ──► POSTGRES             store S1 and its signing secret
+   │
+   ▼
+  WORKER ──► SHOP              POST order.paid, signed with S1's secret
+```
+
+Good: numbers for the order, arrows only for calls, the time gap written on the chart.
+```
+  1  SHOP OWNER ──► API        create subscription S1 for order.paid
+                               (POST /subscriptions)
+
+  2  API ──► POSTGRES          store S1 and its signing secret
+     │
+     └── same URL already subscribed ────────────►  ✗ rejected as duplicate
+
+  · · · · · · · · · days later, a customer pays · · · · · · · · ·
+
+  3  WORKER ──► SHOP           POST order.paid, signed with S1's secret
+     │                         (X-Signature header)
+     ├── 2xx ────────────────────────────────────►  ✓ delivered
+     └── 4xx, not 429 ───────────────────────────►  ✗ failed, no retry
+```
+
+**Calls back and forth: a sequence chart.** When the question is who calls whom, as whom, and what comes back, between 2 to 4 actors, draw a sequence chart:
+
+- Each actor is a column with its name in capitals on top. With 5 or more actors, use the numbered chart above.
+- Only horizontal arrows: `──►` a call, `◄──` a reply. A lifeline is a plain `│`, never `▼`; it only means time.
+- One call per row. Numbers mark calls only.
+- One note column on the right, aligned. On a call row: the code name and `as IDENTITY` when it matters. On a reply row: the outcome (`✓ ✗ ○`).
+- Draw a reply only when it decides a branch or carries something used later.
+- The possible replies to one call go right under it, success first. Only one of them happens, and each failure ends in its outcome.
+- A time gap is the same labeled dotted line. An actor's line ends when the actor takes no more part.
+- Loops and many branches go in the numbered chart; a sequence chart shows "or" less clearly.
+
+Good:
+```
+     WORKER             SHOP               API
+        │                 │                 │
+  1     ├─ POST event ───►│                 │   order.paid, order id only
+        │                 │                 │
+  2     │                 ├─ get order ────►│   GET /orders/42, shop's API key
+        │                 │◄─ ✓ order ──────┤
+        │                 │◄─ ✗ 401 ────────┤   ✗ key revoked: shop answers 500
+        │                 │                 │
+  3     │◄─ ✓ 200 ────────┤                 │   ✓ delivered
+```
+
+When several checks decide one result, show the order they run in, because the first match wins. Add `STEP n` labels only when the order itself is the point, or when the text refers to a step.
 
 Bad:
 ```
@@ -389,6 +449,7 @@ Good:
 | Artifact or HTML page | ASCII in `<pre>`, or mermaid | ASCII in `<pre>`, or inline SVG | Inline SVG with a Today / After toggle |
 
 - Never put mermaid in a terminal. It shows as raw `flowchart TD; A-->B`.
+- In mermaid, a sequence chart (rule 14) is a `sequenceDiagram`, and a time gap is a `Note over` both actors.
 - In mermaid, a missing edge is `-.->` and an added edge is `==>`. Give them red and green with `linkStyle` or `classDef`.
 - In an artifact, use the same meaning in color: red dashed = missing, green solid = added, a dashed box = a vertex nothing scanned. The figure caption is the legend.
 
@@ -438,10 +499,11 @@ Before sending, delete:
 Then check each chart:
 
 1. Does every arrow name who acts, does every branch end in its outcome written on the chart (no case letters, no case table), and is every loop a drawn line?
-2. Is every term in the chart defined under it, and is no code name the only label?
-3. Is it 80 columns wide or less, with the outcome column aligned?
-4. In a graph, does every vertex and edge name come from code?
-5. Is it in the format that renders where the reader is (no mermaid in a terminal)?
+2. Is every arrow a real call or a real pass of control? Steps that only follow in time get numbers, and a time gap gets a labeled dotted line.
+3. Is every term in the chart defined under it, and is no code name the only label?
+4. Is it 80 columns wide or less, with the outcome column aligned?
+5. In a graph, does every vertex and edge name come from code?
+6. Is it in the format that renders where the reader is (no mermaid in a terminal)?
 
 Then verify: if the reader reads only the first line and the last line, do they know (a) what to do next, and (b) what just happened?
 

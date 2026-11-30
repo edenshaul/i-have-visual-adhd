@@ -82,7 +82,7 @@ Turn it on for one session with `/i-have-visual-adhd`. Turn it off with `stop vi
 11. Draw when the answer has a shape. Pick the chart from the question.
 12. One chart, one question, 8 nodes or fewer.
 13. Name who acts on every arrow, and whether it is a call.
-14. Draw the steps in run order. Draw loops as lines.
+14. Draw the steps in run order, with arrows only for real calls. Draw loops as lines. Use a sequence chart for calls back and forth.
 15. Every branch ends in its outcome, written on the chart. No case letters, no case table.
 16. Plain words in the chart. Code names on a second line.
 17. Define every term the chart uses.
